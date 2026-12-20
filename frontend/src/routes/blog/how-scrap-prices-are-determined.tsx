@@ -1,87 +1,59 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 
+const url = "https://scrapbuddy.org/blog/how-scrap-prices-are-determined";
 export const Route = createFileRoute("/blog/how-scrap-prices-are-determined")({
   head: () => ({
     meta: [
-      { title: "How Scrap Prices Are Determined in Mumbai | My Scrap Buddy" },
-      {
-        name: "description",
-        content:
-          "Understand how daily scrap rates for iron, steel, copper, paper, and plastic are calculated in Mumbai based on Mandi market indexes and recycling demand.",
-      },
-      {
-        name: "keywords",
-        content: "how scrap prices work Mumbai, iron scrap rate calculation, copper market rate index, scrap price factors",
-      },
+      { title: "How Scrap Prices Are Calculated in Mumbai | Scrap Buddy" },
+      { name: "description", content: "Learn how weight, material grade, condition and collection costs affect scrap quotes in Mumbai, with an example and pickup checklist." },
       { name: "robots", content: "index, follow" },
       { property: "og:type", content: "article" },
-      { property: "og:site_name", content: "My Scrap Buddy" },
-      { property: "og:title", content: "How Scrap Prices Are Determined in Mumbai | My Scrap Buddy" },
-      { property: "og:url", content: "https://scrapbuddy.org/blog/how-scrap-prices-are-determined" },
-      { property: "og:image", content: "https://scrapbuddy.org/og-image.png" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "How Scrap Prices Are Determined in Mumbai | My Scrap Buddy" },
-      { name: "twitter:image", content: "https://scrapbuddy.org/og-image.png" },
+      { property: "og:title", content: "How Scrap Prices Are Calculated in Mumbai | Scrap Buddy" },
+      { property: "og:url", content: url },
     ],
-    links: [{ rel: "canonical", href: "https://scrapbuddy.org/blog/how-scrap-prices-are-determined" }],
+    links: [{ rel: "canonical", href: url }],
   }),
-  component: ScrapPricingGuideBlogPage,
+  component: Guide,
 });
 
-function ScrapPricingGuideBlogPage() {
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "How Daily Scrap Prices Are Determined in Mumbai",
-    "author": { "@type": "Organization", "name": "My Scrap Buddy" },
-    "url": "https://scrapbuddy.org/blog/how-scrap-prices-are-determined"
+function Guide() {
+  const schema = {
+    "@context": "https://schema.org", "@type": "Article",
+    headline: "How Scrap Prices Are Calculated in Mumbai",
+    author: { "@type": "Organization", name: "Scrap Buddy" },
+    mainEntityOfPage: url,
   };
-
   return (
-    <article className="mx-auto max-w-4xl px-4 py-14 sm:px-6 space-y-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-
-      <div className="space-y-4">
-        <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          <span className="font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded">Pricing</span>
-          <span>5 min read</span>
-          <span>•</span>
-          <span>Aug 2026</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground leading-tight">
-          How Daily Scrap Prices Are Determined in Mumbai
-        </h1>
+    <article className="mx-auto max-w-3xl px-4 py-14 space-y-6 text-foreground">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+        <Link to="/">Home</Link> / <Link to="/blog">Blog</Link> / Scrap pricing
+      </nav>
+      <h1 className="text-3xl sm:text-4xl font-extrabold">How Scrap Prices Are Calculated in Mumbai</h1>
+      <p>A scrap quote depends on what the material is, its usable weight and condition, and how it can be collected. Ask for the unit and any collection charges before accepting a quote.</p>
+      <h2 className="text-2xl font-bold">What affects the rate?</h2>
+      <ul className="list-disc pl-6 space-y-3">
+        <li><strong>Material and grade.</strong> Clean copper, aluminium and steel are priced differently. Mixed or coated material may need sorting before it can be recycled.</li>
+        <li><strong>Weight and quantity.</strong> Paper and metal are often quoted per kilogram. Appliances and furniture may be quoted per item after checking their condition.</li>
+        <li><strong>Condition.</strong> Dry, sorted paper is easier to process than wet or contaminated paper. Tell the collector about damage or mixed materials.</li>
+        <li><strong>Collection access.</strong> Stairs, loading space, distance and the need for extra labour can affect the cost of a pickup.</li>
+        <li><strong>Market demand.</strong> Buyers’ demand for recovered materials changes over time. Confirm the rate when arranging collection.</li>
+      </ul>
+      <h2 className="text-2xl font-bold">An example of a per-kilogram quote</h2>
+      <p>For illustration only, if 20 kg of sorted paper is quoted at ₹10 per kg, the gross amount is ₹200. The final amount depends on the measured weight and any agreed charges. This example is not a current market rate.</p>
+      <h2 className="text-2xl font-bold">Before you book a pickup</h2>
+      <ol className="list-decimal pl-6 space-y-2">
+        <li>Separate paper, metal, plastics and electronics where possible.</li>
+        <li>Estimate the weight or count the items, and share photos for bulky pieces.</li>
+        <li>Tell us the locality, floor, lift access and loading restrictions.</li>
+        <li>Confirm the rate, weighing method and any charges with the collector.</li>
+      </ol>
+      <div className="flex flex-wrap gap-4 font-semibold text-emerald-700 dark:text-emerald-400">
+        <Link to="/pricing">View scrap pricing</Link>
+        <Link to="/paper-scrap">Paper scrap pickup</Link>
+        <Link to="/metal-scrap">Metal scrap pickup</Link>
+        <Link to="/request-pickup">Request a pickup</Link>
       </div>
-
-      <div className="prose prose-slate dark:prose-invert max-w-none text-sm text-muted-foreground space-y-4 leading-relaxed">
-        <p>
-          Scrap prices are dynamic commodity rates that fluctuate daily based on industrial manufacturing demand, foundry consumption, and international metal exchange indices.
-        </p>
-
-        <h2 className="text-xl font-bold text-foreground pt-4">Key Factors Influencing Metal &amp; Paper Rates</h2>
-        <ul className="list-disc pl-5 space-y-2">
-          <li><strong>Foundry &amp; Mill Demand:</strong> Steel mills in Maharashtra consume TMT and iron scrap daily. High construction activity increases iron scrap rates.</li>
-          <li><strong>Material Purity:</strong> Copper wire scrap with clean insulation fetches up to ₹620/kg, whereas unsegregated mixed alloy scrap has a lower yield.</li>
-          <li><strong>Paper Mill Pulp Prices:</strong> Newspaper (raddi) and cardboard recycling rates move in line with domestic paper mill raw material requirements.</li>
-        </ul>
-
-        <p className="pt-2">
-          At <strong>My Scrap Buddy</strong>, we monitor Mandi and foundry benchmarks every morning to publish live per-kilogram pricing on our <Link to="/pricing" className="text-emerald-600 font-semibold hover:underline">Scrap Price List</Link>.
-        </p>
-      </div>
-
-      <Card className="bg-slate-950 p-6 text-white rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>
-          <h3 className="font-bold text-base">Check today's live scrap rates</h3>
-          <p className="text-xs text-slate-300">View rates per kg for iron, copper, paper, plastic, and e-waste.</p>
-        </div>
-        <Button asChild className="bg-emerald-600 hover:bg-emerald-500 text-white shrink-0">
-          <Link to="/pricing">View Live Rates <ArrowRight className="ml-2 h-4 w-4" /></Link>
-        </Button>
-      </Card>
     </article>
   );
 }
