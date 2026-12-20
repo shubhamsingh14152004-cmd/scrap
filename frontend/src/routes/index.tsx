@@ -681,6 +681,27 @@ function Index() {
           </div>
         </Card>
       </section>
+      <nav aria-label="Explore scrap collection services" className="mt-12 space-y-4 rounded-2xl border border-border/70 p-6">
+        <h2 className="text-2xl font-bold">Explore scrap collection services</h2>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          <li className="space-y-1">
+            <Link to="/plastic-scrap" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Plastic scrap pickup</Link>
+            <p className="text-sm text-muted-foreground">Separate plastic by type where possible and keep it free of food or liquid.</p>
+          </li>
+          <li className="space-y-1">
+            <Link to="/old-appliance-scrap" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Old appliance scrap</Link>
+            <p className="text-sm text-muted-foreground">Tell us the appliance type, condition and whether stairs affect collection.</p>
+          </li>
+          <li className="space-y-1">
+            <Link to="/old-furniture-scrap" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Old furniture scrap</Link>
+            <p className="text-sm text-muted-foreground">Share the size and material of bulky furniture before booking.</p>
+          </li>
+          <li className="space-y-1">
+            <Link to="/scrap-collection" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Scrap collection for homes and businesses</Link>
+            <p className="text-sm text-muted-foreground">Plan a collection around the type and volume of scrap at your site.</p>
+          </li>
+        </ul>
+      </nav>
     </div>
   );
 }
