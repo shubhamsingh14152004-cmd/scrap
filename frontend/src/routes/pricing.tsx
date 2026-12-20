@@ -17,13 +17,14 @@ import {
 } from "@/components/ui/table";
 
 export const Route = createFileRoute("/pricing")({
+  loader: () => fetchMaterials(),
   head: () => ({
     meta: [
       { title: "Scrap Price List & Bulk Pricing — My Scrap Buddy Mumbai" },
       {
         name: "description",
         content:
-          "Live scrap prices per kg in Mumbai. Updated market rates for metals, iron rods, steel, e-waste, construction scrap, paper, plastic & appliances. Commercial bulk rates available.",
+          "Explore Mumbai scrap pricing for metals, paper, plastic, e-waste and appliances. Learn what affects quotes and request a pickup.",
       },
       {
         name: "keywords",
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/pricing")({
       { property: "og:title", content: "Scrap Price List & Bulk Pricing — My Scrap Buddy Mumbai" },
       {
         property: "og:description",
-        content: "Transparent daily market rates per kg for household, office & construction scrap in Mumbai.",
+        content: "Explore scrap pricing and request a collection quote in Mumbai.",
       },
       { property: "og:url", content: "https://scrapbuddy.org/pricing" },
       { property: "og:image", content: "https://scrapbuddy.org/og-image.png" },
@@ -48,7 +49,7 @@ export const Route = createFileRoute("/pricing")({
       { name: "twitter:title", content: "Scrap Price List & Bulk Pricing — My Scrap Buddy Mumbai" },
       {
         name: "twitter:description",
-        content: "Transparent daily market rates per kg for household, office & construction scrap in Mumbai.",
+        content: "Explore scrap pricing and request a collection quote in Mumbai.",
       },
       { name: "twitter:image", content: "https://scrapbuddy.org/og-image.png" },
     ],
@@ -63,34 +64,34 @@ type Row = {
   item: string;
   category: string;
   unit: string;
-  price: number;
+  price: number | null;
   trend: "up" | "down" | "flat";
 };
 
 const rows: Row[] = [
-  { item: "Newspaper", category: "Paper", unit: "kg", price: 14, trend: "up" },
-  { item: "Cardboard", category: "Paper", unit: "kg", price: 9, trend: "flat" },
-  { item: "Books / Magazines", category: "Paper", unit: "kg", price: 12, trend: "up" },
-  { item: "Iron / Steel", category: "Metal", unit: "kg", price: 30, trend: "up" },
-  { item: "TMT Bars & Steel Rods", category: "Steel", unit: "kg", price: 36, trend: "up" },
-  { item: "Construction Waste & Tiles", category: "Construction", unit: "kg", price: 8, trend: "flat" },
-  { item: "PVC Pipes & Fittings", category: "Construction", unit: "kg", price: 16, trend: "up" },
-  { item: "Aluminium Window Frames", category: "Construction", unit: "kg", price: 118, trend: "up" },
-  { item: "Aluminium Scrap", category: "Metal", unit: "kg", price: 115, trend: "up" },
-  { item: "Brass", category: "Metal", unit: "kg", price: 380, trend: "down" },
-  { item: "Copper Wiring", category: "Metal", unit: "kg", price: 620, trend: "up" },
-  { item: "PET Bottles", category: "Plastic", unit: "kg", price: 18, trend: "flat" },
-  { item: "Hard Plastic", category: "Plastic", unit: "kg", price: 22, trend: "up" },
-  { item: "Laptop", category: "E-Waste", unit: "pc", price: 450, trend: "up" },
-  { item: "Desktop CPU", category: "E-Waste", unit: "pc", price: 350, trend: "flat" },
-  { item: "Mobile Phone", category: "E-Waste", unit: "pc", price: 120, trend: "down" },
-  { item: "Refrigerator", category: "Appliance", unit: "pc", price: 1600, trend: "up" },
-  { item: "Washing Machine", category: "Appliance", unit: "pc", price: 1200, trend: "flat" },
-  { item: "Air Conditioner", category: "Appliance", unit: "pc", price: 2200, trend: "up" },
-  { item: "Sofa / Couch", category: "Furniture", unit: "pc", price: 800, trend: "flat" },
-  { item: "Office Chair", category: "Furniture", unit: "pc", price: 150, trend: "up" },
-  { item: "Wooden Table", category: "Furniture", unit: "pc", price: 300, trend: "up" },
-  { item: "Plastic Chair / Table", category: "Furniture", unit: "pc", price: 70, trend: "flat" },
+  { item: "Newspaper", category: "Paper", unit: "kg", price: null, trend: "flat" },
+  { item: "Cardboard", category: "Paper", unit: "kg", price: null, trend: "flat" },
+  { item: "Books / Magazines", category: "Paper", unit: "kg", price: null, trend: "flat" },
+  { item: "Iron / Steel", category: "Metal", unit: "kg", price: null, trend: "flat" },
+  { item: "TMT Bars & Steel Rods", category: "Steel", unit: "kg", price: null, trend: "flat" },
+  { item: "Construction Waste & Tiles", category: "Construction", unit: "kg", price: null, trend: "flat" },
+  { item: "PVC Pipes & Fittings", category: "Construction", unit: "kg", price: null, trend: "flat" },
+  { item: "Aluminium Window Frames", category: "Construction", unit: "kg", price: null, trend: "flat" },
+  { item: "Aluminium Scrap", category: "Metal", unit: "kg", price: null, trend: "flat" },
+  { item: "Brass", category: "Metal", unit: "kg", price: null, trend: "flat" },
+  { item: "Copper Wiring", category: "Metal", unit: "kg", price: null, trend: "flat" },
+  { item: "PET Bottles", category: "Plastic", unit: "kg", price: null, trend: "flat" },
+  { item: "Hard Plastic", category: "Plastic", unit: "kg", price: null, trend: "flat" },
+  { item: "Laptop", category: "E-Waste", unit: "pc", price: null, trend: "flat" },
+  { item: "Desktop CPU", category: "E-Waste", unit: "pc", price: null, trend: "flat" },
+  { item: "Mobile Phone", category: "E-Waste", unit: "pc", price: null, trend: "flat" },
+  { item: "Refrigerator", category: "Appliance", unit: "pc", price: null, trend: "flat" },
+  { item: "Washing Machine", category: "Appliance", unit: "pc", price: null, trend: "flat" },
+  { item: "Air Conditioner", category: "Appliance", unit: "pc", price: null, trend: "flat" },
+  { item: "Sofa / Couch", category: "Furniture", unit: "pc", price: null, trend: "flat" },
+  { item: "Office Chair", category: "Furniture", unit: "pc", price: null, trend: "flat" },
+  { item: "Wooden Table", category: "Furniture", unit: "pc", price: null, trend: "flat" },
+  { item: "Plastic Chair / Table", category: "Furniture", unit: "pc", price: null, trend: "flat" },
 ];
 
 const categories = ["All", "Paper", "Metal", "Steel", "Construction", "Plastic", "E-Waste", "Appliance", "Furniture", "Other"];
@@ -127,12 +128,15 @@ function getCategoryForMaterial(id: string, icon?: string): string {
 }
 
 function Pricing() {
+  const initialMaterials = Route.useLoaderData();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState("All");
 
   const { data: liveMaterials } = useQuery({
     queryKey: ["materials"],
     queryFn: fetchMaterials,
+    initialData: initialMaterials,
+    staleTime: 300000,
   });
 
   const { data: settings } = useQuery({
@@ -175,17 +179,17 @@ function Pricing() {
       <div className="max-w-3xl space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
-            Daily Mumbai Market Rates
+            Mumbai Scrap Pricing
           </Badge>
           <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
-            Rates updated: August 8, 2026
+            Confirm rates at pickup
           </span>
         </div>
         <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
           Scrap Price List
         </h1>
         <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-          Transparent rates per kilogram &amp; piece. Daily live updates for household, commercial, industrial, e-waste, construction scrap, and steel in Mumbai.
+          Explore rates per kilogram or piece for household, commercial and industrial scrap in Mumbai. Final quotes depend on material grade, quantity and collection access.
         </p>
       </div>
 
@@ -223,7 +227,7 @@ function Pricing() {
               <TableHead className="font-bold text-foreground">Material</TableHead>
               <TableHead className="font-bold text-foreground">Category</TableHead>
               <TableHead className="font-bold text-foreground">Unit</TableHead>
-              <TableHead className="text-right font-bold text-foreground">Live Rate (₹)</TableHead>
+              <TableHead className="text-right font-bold text-foreground">Rate (₹)</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -240,7 +244,7 @@ function Pricing() {
                 <TableCell className="text-xs text-muted-foreground">per {r.unit}</TableCell>
                 <TableCell className="text-right">
                   <span className="inline-flex items-center gap-1.5 font-bold text-emerald-600 dark:text-emerald-400">
-                    ₹{r.price}
+                    {r.price === null ? "Ask for rate" : `₹${r.price}`}
                     {r.trend === "up" && (
                       <TrendingUp className="h-3.5 w-3.5 text-emerald-500" />
                     )}
@@ -259,6 +263,12 @@ function Pricing() {
         </Table>
       </Card>
 
+      <section className="mt-10 space-y-3">
+        <h2 className="text-2xl font-bold">How is your scrap quote calculated?</h2>
+        <p>Rates can vary with material purity, usable weight, condition and access for loading. Confirm the unit and any charges before collection.</p>
+        <Link to="/blog/how-scrap-prices-are-determined" className="font-semibold text-emerald-700 dark:text-emerald-400">Read the Mumbai scrap pricing guide</Link>
+      </section>
+
       {/* Commercial / Bulk Pricing Premium Section */}
       <section className="mt-16 rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 p-8 sm:p-12 text-white shadow-2xl space-y-6">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
@@ -276,7 +286,7 @@ function Pricing() {
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-medium text-slate-200 pt-1">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span><strong>Quantity:</strong> Higher volume receives premium rate tier</span>
+                <span><strong>Quantity:</strong> Volume and handling affect the quote</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
@@ -292,7 +302,7 @@ function Pricing() {
               </li>
               <li className="flex items-center gap-2 sm:col-span-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span><strong>Market Rates:</strong> Daily Mandi & foundry rate index</span>
+                <span><strong>Market Rates:</strong> Current buyer demand</span>
               </li>
             </ul>
           </div>
