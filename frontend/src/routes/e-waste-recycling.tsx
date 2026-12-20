@@ -157,6 +157,27 @@ function EWastePage() {
           ))}
         </Accordion>
       </div>
+      <nav aria-label="Prepare for collection" className="mt-12 space-y-4 rounded-2xl border border-border/70 p-6">
+        <h2 className="text-2xl font-bold">Prepare for collection</h2>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          <li className="space-y-1">
+            <Link to="/blog/how-to-recycle-e-waste-responsibly-mumbai" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Responsible e-waste recycling in Mumbai</Link>
+            <p className="text-sm text-muted-foreground">Review preparation and data-safety considerations for old electronics.</p>
+          </li>
+          <li className="space-y-1">
+            <Link to="/old-appliance-scrap" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Old appliance scrap</Link>
+            <p className="text-sm text-muted-foreground">Tell us the appliance type, condition and whether stairs affect collection.</p>
+          </li>
+          <li className="space-y-1">
+            <Link to="/blog/how-to-sell-scrap-online-in-mumbai" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">How to sell scrap online in Mumbai</Link>
+            <p className="text-sm text-muted-foreground">Prepare your material and learn what to confirm before booking.</p>
+          </li>
+          <li className="space-y-1">
+            <Link to="/blog/scrap-pickup-vs-traditional-kabadiwala" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Doorstep pickup and local kabadiwala comparison</Link>
+            <p className="text-sm text-muted-foreground">Compare the questions to ask when arranging scrap collection.</p>
+          </li>
+        </ul>
+      </nav>
     </div>
   );
 }
